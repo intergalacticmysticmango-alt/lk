@@ -224,6 +224,14 @@
       justify-content: flex-start;
     }
 
+    .hero-actions .btn-primary,
+    .hero-actions .btn-email-hero {
+      width: 13rem;
+      min-height: 56px;
+      padding: 0.75rem 1rem;
+      white-space: nowrap;
+    }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -741,6 +749,46 @@
       transform: translateY(-1px);
     }
 
+    .btn-email {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--email-border, var(--border-dark));
+      border-radius: 8px;
+      padding: 0.95rem 1.15rem;
+      color: var(--email-color, var(--ink-dark));
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-email:hover,
+    .btn-email:focus-visible {
+      border-color: var(--email-border-hover, rgba(247, 246, 242, 0.55));
+      background-color: var(--email-bg-hover, rgba(247, 246, 242, 0.08));
+    }
+
+    .btn-email:focus-visible,
+    .footer-meta a:focus-visible {
+      outline: 2px solid #9DC2B4;
+      outline-offset: 3px;
+    }
+
+    .btn-email-hero {
+      --email-border: var(--border-light);
+      --email-color: var(--ink-light);
+      --email-border-hover: var(--accent);
+      --email-bg-hover: var(--bg-surface);
+      padding: 0.95rem 1.65rem;
+      white-space: nowrap;
+    }
+
+    .btn-email-hero:focus-visible {
+      outline-color: var(--accent);
+    }
+
     .closing-note {
       font-size: 0.84rem;
       color: var(--ink-muted-dark);
@@ -767,6 +815,17 @@
       align-items: center;
       gap: 1.5rem;
       flex-wrap: wrap;
+    }
+
+    .footer-meta a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-meta a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
 
     /* 9. Responsividad */
@@ -829,7 +888,12 @@
         font-size: clamp(2.2rem, 7.2vw, 3rem);
       }
       .btn-primary,
-      .btn-light {
+      .btn-light,
+      .btn-email {
+        width: 100%;
+      }
+      .hero-actions .btn-primary,
+      .hero-actions .btn-email-hero {
         width: 100%;
       }
     }
@@ -891,6 +955,9 @@
           <div class="hero-actions">
             <a class="btn-primary" href="https://wa.me/50230262331" target="_blank" rel="noopener noreferrer">
               Hablar por WhatsApp
+            </a>
+            <a class="btn-email btn-email-hero" href="mailto:contacto@lkpublicidad.com">
+              <span>Escribir por correo</span>
             </a>
           </div>
         </div>
@@ -1158,6 +1225,9 @@
             <a class="btn-light" href="https://wa.me/50230262331" target="_blank" rel="noopener noreferrer">
               Escríbanos por WhatsApp
             </a>
+            <a class="btn-email" href="mailto:contacto@lkpublicidad.com">
+              <span>Escribir por correo</span>
+            </a>
             <span class="closing-note">Respuesta directa · Sin formularios largos</span>
           </div>
         </div>
@@ -1171,6 +1241,7 @@
       <div class="footer-meta">
         <span>Estrategia · Marca · Experiencia</span>
         <span>Atención regional e internacional</span>
+        <a href="mailto:contacto@lkpublicidad.com">contacto@lkpublicidad.com</a>
       </div>
     </div>
   </footer>
