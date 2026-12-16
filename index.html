@@ -140,27 +140,6 @@
       color: var(--accent);
     }
 
-    .header-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--accent);
-      color: var(--ink-dark);
-      border: 1px solid var(--accent);
-      border-radius: 999px;
-      padding: 0.58rem 1.25rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .header-cta:hover {
-      background-color: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
     /* 2. Hero */
     .hero {
       padding: clamp(4.25rem, 8.5vw, 7rem) 0 clamp(3.5rem, 6vw, 5rem);
@@ -887,11 +866,6 @@
         display: block;
         padding: 0.75rem 0;
       }
-      .header-cta {
-        order: 3;
-        padding: 0.58rem 0.75rem;
-        font-size: 0.8rem;
-      }
       .hero-bottom,
       .practices-grid,
       .model-grid,
@@ -942,9 +916,6 @@
         </ul>
       </nav>
 
-      <button type="button" class="header-cta" onclick="openContactModal()">
-        Iniciar conversación
-      </button>
     </div>
   </header>
 
