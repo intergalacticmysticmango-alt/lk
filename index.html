@@ -80,6 +80,33 @@
       gap: 1.5rem;
     }
 
+    .nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      color: var(--ink-light);
+      background: transparent;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-toggle-icon {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-toggle-icon span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background-color: currentColor;
+    }
+
     .brand {
       display: inline-flex;
       align-items: center;
@@ -831,8 +858,39 @@
     }
 
     @media (max-width: 720px) {
-      .nav-links {
+      .header-inner {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+      }
+      .nav-toggle {
+        display: inline-flex;
+        order: 2;
+      }
+      .site-nav {
         display: none;
+        flex: 0 0 100%;
+        order: 4;
+        padding: 0.5rem 0;
+        border-top: 1px solid var(--border-light);
+      }
+      .site-nav.is-open {
+        display: block;
+      }
+      .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+      .nav-links a {
+        display: block;
+        padding: 0.75rem 0;
+      }
+      .header-cta {
+        order: 3;
+        padding: 0.58rem 0.75rem;
+        font-size: 0.8rem;
       }
       .hero-bottom,
       .practices-grid,
@@ -860,7 +918,21 @@
         <img src="LK_Mono.png" alt="LK" />
       </a>
 
-      <nav aria-label="Navegación principal">
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+      >
+        <span class="nav-toggle-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <nav class="site-nav" id="primary-navigation" aria-label="Navegación principal">
         <ul class="nav-links">
           <li><a href="#casos">Casos</a></li>
           <li><a href="#postura">Postura</a></li>
@@ -1195,6 +1267,33 @@
     let currentCaseIndex = 0;
     const caseSlides = document.querySelectorAll('.case-slide');
     const caseDots = document.querySelectorAll('.carousel-dot');
+    const navToggle = document.querySelector('.nav-toggle');
+    const siteNav = document.querySelector('.site-nav');
+
+    function setMobileNavOpen(isOpen) {
+      siteNav.classList.toggle('is-open', isOpen);
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      navToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+      );
+    }
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+      setMobileNavOpen(!isOpen);
+    });
+
+    siteNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMobileNavOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+        setMobileNavOpen(false);
+        navToggle.focus();
+      }
+    });
 
     function renderCaseSlide(index) {
       currentCaseIndex = (index + caseSlides.length) % caseSlides.length;
