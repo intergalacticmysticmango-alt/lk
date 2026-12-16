@@ -163,6 +163,13 @@
       margin-bottom: 2rem;
     }
 
+    .hero-kicker-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+    }
+
     .hero-kicker {
       display: inline-flex;
       align-items: center;
@@ -176,6 +183,11 @@
       width: 28px;
       height: 1px;
       background: var(--accent);
+    }
+
+    .hero-subkicker {
+      margin-left: calc(28px + 0.65rem);
+      color: var(--ink-muted-light);
     }
 
     .hero-tag {
@@ -938,8 +950,11 @@
     <section class="hero">
       <div class="container">
         <div class="hero-top">
-          <span class="mono hero-kicker">Agencia de estrategia, marca y experiencia</span>
-          <span class="mono hero-tag">Alcance regional e internacional</span>
+          <div class="hero-kicker-group">
+            <span class="mono hero-kicker">Agencia de publicidad</span>
+            <span class="mono hero-subkicker">Estrategia, marca y medios</span>
+          </div>
+          <span class="mono hero-tag">Guatemala, América Central y México</span>
         </div>
 
         <h1 class="hero-headline">
