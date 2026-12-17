@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="locked">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -484,9 +484,116 @@
       .section-card, .intro, .table-wrap { break-inside: avoid; }
       a { color: inherit; }
     }
+
+    /* ==========================================================================
+       9. CONTROL DE ACCESO (DOCUMENTO INTERNO)
+       ========================================================================== */
+    .locked #protected-content { display: none; }
+    .locked body { overflow: hidden; }
+
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background-color: rgba(20, 34, 30, 0.82);
+      backdrop-filter: blur(6px);
+    }
+
+    .gate-overlay[hidden] { display: none; }
+
+    .gate-card {
+      width: min(100%, 30rem);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+
+    .gate-card .mono {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .gate-card h2 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      line-height: 1.15;
+      color: var(--ink-primary);
+      margin: 0.85rem 0 0.6rem;
+      padding: 0;
+      border: 0;
+    }
+
+    .gate-card p {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      max-width: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .gate-form { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    .gate-form label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .gate-form input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background-color: #fff;
+      color: var(--ink-primary);
+      font: inherit;
+      font-size: 1rem;
+    }
+
+    .gate-form input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .gate-form button {
+      align-self: flex-start;
+      padding: 0.8rem 1.5rem;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: var(--ink-dark);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .gate-form button:hover { background-color: var(--accent-hover); }
+
+    .gate-error {
+      min-height: 1.25rem;
+      font-size: 0.85rem !important;
+      color: #a32626 !important;
+      margin: 0 !important;
+    }
+
+    .gate-note {
+      margin: 1.25rem 0 0 !important;
+      font-size: 0.78rem !important;
+      color: var(--ink-secondary) !important;
+    }
 </style>
 </head>
 <body>
+<div id="protected-content">
 
   <!-- 1. BARRA SUPERIOR MÍNIMA -->
   <header class="site-header">
@@ -938,5 +1045,100 @@
     </div>
   </div>
 </footer>
+</div>
+
+<!-- 9. CONTROL DE ACCESO -->
+<div class="gate-overlay" id="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <span class="mono">LK Publicidad · Documento interno</span>
+    <h2 id="gate-title">Acceso restringido</h2>
+    <p>Este análisis estratégico es de uso interno. Introduce la contraseña para consultarlo.</p>
+    <form class="gate-form" id="gate-form" novalidate>
+      <label for="gate-password">Contraseña</label>
+      <input type="password" id="gate-password" name="gate-password" autocomplete="current-password" required />
+      <button type="submit">Acceder</button>
+      <p class="gate-error" id="gate-error" role="alert" aria-live="polite"></p>
+    </form>
+    <noscript><p class="gate-note">Este documento requiere JavaScript para mostrar el contenido.</p></noscript>
+    <p class="gate-note">El acceso se recuerda solo durante esta pestaña del navegador.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SALT = 'lk-analisis-2026';
+  var EXPECTED_SHA256 = 'bdd8c5bb51bc510a10905f2d5ad841f5b9bbe83bbc70d53bf7c8037949a33d8e';
+  var EXPECTED_FNV = '5fb3374b';
+  var SESSION_KEY = 'lk-analisis-unlocked';
+
+  var root = document.documentElement;
+  var overlay = document.getElementById('gate-overlay');
+  var form = document.getElementById('gate-form');
+  var input = document.getElementById('gate-password');
+  var error = document.getElementById('gate-error');
+
+  function hexFromBuffer(buffer) {
+    return Array.prototype.map.call(new Uint8Array(buffer), function (byte) {
+      return ('0' + byte.toString(16)).slice(-2);
+    }).join('');
+  }
+
+  function fnv1a(value) {
+    var hash = 2166136261;
+    for (var i = 0; i < value.length; i++) {
+      hash ^= value.charCodeAt(i);
+      hash = Math.imul(hash, 16777619) >>> 0;
+    }
+    return ('00000000' + hash.toString(16)).slice(-8);
+  }
+
+  function digest(value) {
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      return window.crypto.subtle
+        .digest('SHA-256', new window.TextEncoder().encode(SALT + value))
+        .then(hexFromBuffer);
+    }
+    return Promise.resolve(fnv1a(SALT + value));
+  }
+
+  function unlock() {
+    root.classList.remove('locked');
+    overlay.hidden = true;
+    try { window.sessionStorage.setItem(SESSION_KEY, '1'); } catch (e) {}
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    error.textContent = '';
+    var expected = (window.crypto && window.crypto.subtle && window.TextEncoder)
+      ? EXPECTED_SHA256
+      : EXPECTED_FNV;
+
+    digest(input.value).then(function (hash) {
+      if (hash === expected) {
+        unlock();
+      } else {
+        error.textContent = 'Contraseña incorrecta. Inténtalo de nuevo.';
+        input.value = '';
+        input.focus();
+      }
+    }).catch(function () {
+      error.textContent = 'No se pudo verificar la contraseña en este navegador.';
+    });
+  });
+
+  try {
+    if (window.sessionStorage.getItem(SESSION_KEY) === '1') {
+      unlock();
+    } else {
+      input.focus();
+    }
+  } catch (e) {
+    input.focus();
+  }
+}());
+</script>
 </body>
 </html>
