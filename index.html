@@ -3,7 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LK Publicidad Internacional — Estrategia, Marcas y Experiencia</title>
+  <title>LK Publicidad Internacional — Marca, Medios y Crecimiento Digital</title>
+  <meta name="description" content="Socio estratégico en Guatemala, Centroamérica y México. Combinamos estrategia de marca, medios tradicionales y digitales, creadores, WhatsApp y medición de resultados." />
+  <link rel="icon" type="image/png" href="LK_Mono.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_GT" />
+  <meta property="og:url" content="https://lkpublicidad.com/" />
+  <meta property="og:title" content="LK Publicidad Internacional — Experiencias de marca que conectan" />
+  <meta property="og:description" content="Socio estratégico de marca, medios y crecimiento digital en Guatemala, Centroamérica y México." />
+  <meta property="og:image" content="https://lkpublicidad.com/LK_Mono.png" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "LK Publicidad Internacional",
+      "url": "https://lkpublicidad.com/",
+      "logo": "https://lkpublicidad.com/LK_Mono.png",
+      "email": "mailto:contacto@lkpublicidad.com",
+      "description": "Socio estratégico de marca, medios tradicionales y digitales, campañas con creadores, WhatsApp y medición de resultados.",
+      "areaServed": ["Guatemala", "Centroamérica", "México"]
+    }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -163,31 +184,21 @@
       margin-bottom: 2rem;
     }
 
-    .hero-kicker-group {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.25rem;
-    }
-
     .hero-kicker {
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
       color: var(--accent);
       font-weight: 500;
+      line-height: 1.45;
     }
 
     .hero-kicker::before {
       content: "";
+      flex-shrink: 0;
       width: 28px;
       height: 1px;
       background: var(--accent);
-    }
-
-    .hero-subkicker {
-      margin-left: calc(28px + 0.65rem);
-      color: var(--ink-muted-light);
     }
 
     .hero-tag {
@@ -244,6 +255,38 @@
       white-space: nowrap;
     }
 
+    .hero-explore-link,
+    .cases-more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-underline-offset: 0.3em;
+      transition: color 0.2s ease;
+    }
+
+    .hero-explore-link {
+      flex-basis: 100%;
+      width: fit-content;
+    }
+
+    .hero-explore-link:hover,
+    .hero-explore-link:focus-visible,
+    .cases-more-link:hover,
+    .cases-more-link:focus-visible {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .hero-explore-link:focus-visible,
+    .cases-more-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -289,56 +332,6 @@
       line-height: 1.06;
       letter-spacing: -0.02em;
       color: var(--ink-light);
-    }
-
-    .cases-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .carousel-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 999px;
-      border: 1px solid var(--border-light);
-      background-color: var(--bg-card);
-      color: var(--ink-light);
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .carousel-btn:hover {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--ink-dark);
-    }
-
-    .carousel-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      margin: 0 0.25rem;
-    }
-
-    .carousel-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      border: none;
-      background-color: #C7C3B8;
-      cursor: pointer;
-      transition: width 0.2s ease, background-color 0.2s ease;
-    }
-
-    .carousel-dot.active {
-      width: 24px;
-      background-color: var(--accent);
     }
 
     .case-stage {
@@ -433,14 +426,6 @@
       transform: translateY(-1px);
     }
 
-    .case-link-muted {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      color: rgba(247, 246, 242, 0.78);
-      font-size: 0.86rem;
-    }
-
     /* 3. Banda oscura: Punto de vista */
     .point-of-view {
       background-color: var(--bg-dark);
@@ -464,9 +449,14 @@
     .pov-title {
       font-family: 'Instrument Serif', Georgia, serif;
       font-weight: 400;
-      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
-      line-height: 1.08;
+      font-size: clamp(2rem, 3.5vw, 2.9rem);
+      line-height: 1.1;
       letter-spacing: -0.015em;
+    }
+
+    .pov-title em {
+      font-style: italic;
+      color: #9DC2B4;
     }
 
     .pov-copy p {
@@ -950,10 +940,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-top">
-          <div class="hero-kicker-group">
-            <span class="mono hero-kicker">Agencia de publicidad</span>
-            <span class="mono hero-subkicker">Estrategia, marca y medios</span>
-          </div>
+          <span class="mono hero-kicker">Socio estratégico · Marca, medios y crecimiento digital</span>
           <span class="mono hero-tag">Guatemala, Centroamérica y México</span>
         </div>
 
@@ -964,38 +951,35 @@
 
         <div class="hero-bottom">
           <p class="hero-statement">
-            Ayudamos a organizaciones a clarificar su propuesta de valor, diseñar experiencias de marca más claras y construir relaciones duraderas con las personas. Combinamos rigor estratégico con un trato cercano y directo.
+            Ayudamos a marcas y empresas a diferenciarse con claridad, proyectar confianza desde el primer contacto y convertir la atención en conversaciones reales con sus clientes. Estrategia y criterio creativo con trato directo.
           </p>
 
           <div class="hero-actions">
-            <a class="btn-primary" href="https://wa.me/50230262331" target="_blank" rel="noopener noreferrer">
+            <a class="btn-primary" href="https://wa.me/50230262331?text=Hola%2C%20vi%20su%20sitio%20web%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20mi%20marca." target="_blank" rel="noopener noreferrer">
               Hablar por WhatsApp
             </a>
             <a class="btn-email btn-email-hero" href="mailto:contacto@lkpublicidad.com">
               <span>Escribir por correo</span>
+            </a>
+            <a class="hero-explore-link" href="#casos">
+              Explorar caso y capacidades ↓
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="cases-section" id="casos" aria-label="Casos destacados">
+    <section class="cases-section" id="casos" aria-label="Caso destacado">
       <div class="container">
         <div class="cases-header">
           <div>
-            <span class="mono" style="color: var(--accent); display: block; margin-bottom: 0.5rem;">Casos seleccionados</span>
+            <span class="mono" style="color: var(--accent); display: block; margin-bottom: 0.5rem;">Caso destacado</span>
             <h2>Historias de marca en movimiento</h2>
           </div>
 
-          <div class="cases-controls">
-            <button type="button" class="carousel-btn" onclick="prevCase()" aria-label="Caso anterior">←</button>
-            <div class="carousel-dots" role="tablist" aria-label="Seleccionar caso">
-              <button type="button" class="carousel-dot active" onclick="goToCase(0)" aria-label="Caso 1: Helados Karinita"></button>
-              <button type="button" class="carousel-dot" onclick="goToCase(1)" aria-label="Caso 2: Finca Monterreal"></button>
-              <button type="button" class="carousel-dot" onclick="goToCase(2)" aria-label="Caso 3: Clínica del Valle"></button>
-            </div>
-            <button type="button" class="carousel-btn" onclick="nextCase()" aria-label="Siguiente caso">→</button>
-          </div>
+          <a class="cases-more-link" href="#contacto">
+            ¿Quiere ver casos de su sector? Hablemos →
+          </a>
         </div>
 
         <div class="case-stage">
@@ -1010,30 +994,6 @@
               </div>
             </div>
           </article>
-
-          <article class="case-slide">
-            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=80" alt="Finca Monterreal" />
-            <div class="case-overlay">
-              <div class="case-overlay-content">
-                <span class="mono">02 / Finca Monterreal · Posicionamiento y digital</span>
-                <h3>Del origen cafetalero a una conversación global</h3>
-                <p>Construimos una narrativa clara y un recorrido digital directo para compradores y amantes del café de especialidad.</p>
-                <span class="case-link-muted">Caso ilustrativo · Próxima publicación</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="case-slide">
-            <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1600&q=80" alt="Clínica del Valle" />
-            <div class="case-overlay">
-              <div class="case-overlay-content">
-                <span class="mono">03 / Clínica del Valle · UX y atención</span>
-                <h3>Claridad y calma cuando más importa</h3>
-                <p>Simplificamos la información clave y los canales de consulta para que las familias encuentren respuestas rápidas.</p>
-                <span class="case-link-muted">Caso ilustrativo · Próxima publicación</span>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -1042,35 +1002,38 @@
       <div class="container">
         <div class="pov-grid">
           <div>
-            <span class="mono pov-label">Nuestro punto de vista</span>
-            <h2 class="pov-title">La claridad comercial es la mejor forma de creatividad</h2>
+            <span class="mono pov-label">En qué creemos</span>
+            <h2 class="pov-title">
+              Primero se siente,<br />
+              después se <em>elige</em>
+            </h2>
           </div>
 
           <div class="pov-copy">
             <p>
-              Las grandes marcas no ganan por ruido ni por fórmulas repetidas; ganan cuando el mensaje, la experiencia y el momento de contacto encajan con naturalidad en la vida cotidiana de las personas.
+              Una valla en la carretera, una cuña de radio o un mensaje por WhatsApp cumplen el mismo papel: son la primera impresión de su marca. Cuando esa impresión conecta con la vida real de las personas, construye confianza antes de hablar de precio.
             </p>
             <p>
-              En LK combinamos dirección estratégica, diseño de experiencia y ejecución ágil para que cada iniciativa tenga sentido de negocio y se sienta humana.
+              Por eso en LK partimos de entender su negocio y a su audiencia. Unimos estrategia, medios tradicionales y digitales, tecnología y medición real para que cada iniciativa se sienta cercana y se traduzca en clientes.
             </p>
           </div>
         </div>
 
         <div class="pov-pillars">
           <div class="pillar">
-            <span class="mono pillar-num">01 / Criterio</span>
-            <h3>Estrategia antes que ornamento</h3>
-            <p>Cada decisión responde a un objetivo concreto de marca, percepción o conversión.</p>
+            <span class="mono pillar-num">01 / Propósito</span>
+            <h3>Estrategia con sentido comercial</h3>
+            <p>Definimos qué debe proyectar su marca y a quién hablarle antes de diseñar o pautar.</p>
           </div>
           <div class="pillar">
-            <span class="mono pillar-num">02 / Ritmo</span>
-            <h3>Fricción mínima en el recorrido</h3>
-            <p>Diseñamos para que entender, elegir y contactar suceda sin rodeos innecesarios.</p>
+            <span class="mono pillar-num">02 / Coherencia</span>
+            <h3>De lo masivo a lo directo</h3>
+            <p>Articulamos TV, radio, exterior, redes y WhatsApp para que todo sume al mismo recorrido.</p>
           </div>
           <div class="pillar">
             <span class="mono pillar-num">03 / Cercanía</span>
-            <h3>Trato directo y continuo</h3>
-            <p>Conversación franca con el equipo que piensa y ejecuta, sin capas de intermediación.</p>
+            <h3>Criterio humano y medición</h3>
+            <p>Trato directo de principio a fin, midiendo qué convierte y qué podemos optimizar juntos.</p>
           </div>
         </div>
       </div>
@@ -1084,7 +1047,7 @@
             <h2>Dónde aportamos valor</h2>
           </div>
           <p class="section-sub">
-            Cuatro frentes articulados para construir coherencia entre lo que la marca promete y cómo se experimenta.
+            Cuatro frentes integrados para conectar visibilidad, confianza y ventas en un mismo sistema medible.
           </p>
         </div>
 
@@ -1096,7 +1059,7 @@
                 <span class="practice-arrow" aria-hidden="true">↗</span>
               </div>
               <h3>Estrategia y posicionamiento</h3>
-              <p>Definimos territorio de marca, propuesta de valor y arquitectura de mensajes para competir con nitidez.</p>
+              <p>Definimos territorio de marca, propuesta de valor y arquitectura de mensajes para diferenciarse con nitidez antes de invertir en pauta.</p>
             </div>
             <div class="practice-tags">
               <span>Posicionamiento</span>
@@ -1111,13 +1074,13 @@
                 <span class="mono practice-code">Práctica 02</span>
                 <span class="practice-arrow" aria-hidden="true">↗</span>
               </div>
-              <h3>Experiencia digital y móvil</h3>
-              <p>Estructuramos sitios, flujos y puntos de contacto pensados primero en el uso móvil y la claridad de lectura.</p>
+              <h3>Experiencia digital y visibilidad</h3>
+              <p>Estructuramos sitios claros, rápidos en móvil y preparados para ser encontrados en buscadores y asistentes de IA.</p>
             </div>
             <div class="practice-tags">
-              <span>UX / UI</span>
-              <span>Flujos móviles</span>
-              <span>Sistemas editoriales</span>
+              <span>Web y UX móvil</span>
+              <span>SEO / Visibilidad IA</span>
+              <span>Páginas de conversión</span>
             </div>
           </article>
 
@@ -1127,13 +1090,13 @@
                 <span class="mono practice-code">Práctica 03</span>
                 <span class="practice-arrow" aria-hidden="true">↗</span>
               </div>
-              <h3>Campañas y comunicación</h3>
-              <p>Desarrollamos conceptos creativos y piezas consistentes que conectan tradición, actualidad y emoción.</p>
+              <h3>Campañas y medios integrados</h3>
+              <p>Desarrollamos conceptos creativos y pauta en TV, radio, vía pública y canales digitales, sumando creadores locales e IA con criterio cultural.</p>
             </div>
             <div class="practice-tags">
-              <span>Concepto creativo</span>
-              <span>Campañas</span>
-              <span>Contenido de marca</span>
+              <span>TV, radio y exterior</span>
+              <span>Campañas digitales</span>
+              <span>Creadores y contenido</span>
             </div>
           </article>
 
@@ -1143,13 +1106,13 @@
                 <span class="mono practice-code">Práctica 04</span>
                 <span class="practice-arrow" aria-hidden="true">↗</span>
               </div>
-              <h3>Canales directos y relación</h3>
-              <p>Acompañamos la transición desde el descubrimiento hacia conversaciones reales, consultas y pedidos ágiles.</p>
+              <h3>Conversión, WhatsApp y medición</h3>
+              <p>Conectamos campañas y medios con WhatsApp, CRM y seguimiento comercial para medir prospectos, ventas y retorno real.</p>
             </div>
             <div class="practice-tags">
-              <span>WhatsApp</span>
-              <span>Atención directa</span>
-              <span>Conversión</span>
+              <span>WhatsApp y CRM</span>
+              <span>Automatización</span>
+              <span>Medición de resultados</span>
             </div>
           </article>
         </div>
@@ -1186,8 +1149,8 @@
           </div>
           <div class="model-step">
             <span class="mono">04 · Evolución</span>
-            <h3>Ajuste y acompañamiento</h3>
-            <p>Validamos en uso real y refinamos el sistema junto al equipo interno de la marca.</p>
+            <h3>Medición y mejora continua</h3>
+            <p>Medimos prospectos, conversiones y costo por contacto para optimizar el sistema mes a mes junto a su equipo.</p>
           </div>
         </div>
       </div>
@@ -1237,7 +1200,7 @@
           </div>
 
           <div class="closing-actions">
-            <a class="btn-light" href="https://wa.me/50230262331" target="_blank" rel="noopener noreferrer">
+            <a class="btn-light" href="https://wa.me/50230262331?text=Hola%2C%20vi%20su%20sitio%20web%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20mi%20marca." target="_blank" rel="noopener noreferrer">
               Escríbanos por WhatsApp
             </a>
             <a class="btn-email" href="mailto:contacto@lkpublicidad.com">
@@ -1254,7 +1217,7 @@
     <div class="container footer-inner">
       <span>© LK Publicidad Internacional</span>
       <div class="footer-meta">
-        <span>Estrategia · Marca · Experiencia</span>
+        <span>Marca · Medios · Crecimiento digital</span>
         <span>Atención regional e internacional</span>
         <a href="mailto:contacto@lkpublicidad.com">contacto@lkpublicidad.com</a>
       </div>
@@ -1262,9 +1225,6 @@
   </footer>
 
   <script>
-    let currentCaseIndex = 0;
-    const caseSlides = document.querySelectorAll('.case-slide');
-    const caseDots = document.querySelectorAll('.carousel-dot');
     const navToggle = document.querySelector('.nav-toggle');
     const siteNav = document.querySelector('.site-nav');
 
@@ -1292,29 +1252,6 @@
         navToggle.focus();
       }
     });
-
-    function renderCaseSlide(index) {
-      currentCaseIndex = (index + caseSlides.length) % caseSlides.length;
-      caseSlides.forEach((slide, i) => {
-        slide.classList.toggle('active', i === currentCaseIndex);
-      });
-      caseDots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentCaseIndex);
-      });
-    }
-
-    function nextCase() {
-      renderCaseSlide(currentCaseIndex + 1);
-    }
-
-    function prevCase() {
-      renderCaseSlide(currentCaseIndex - 1);
-    }
-
-    function goToCase(index) {
-      renderCaseSlide(index);
-    }
-
   </script>
 </body>
 </html>
