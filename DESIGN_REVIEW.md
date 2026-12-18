@@ -18,7 +18,7 @@ Förslagen nedan är sorterade efter prioritet.
    - Det finns inga kundlogotyper, citat, siffror eller resultat någonstans på sidan, trots att hero utlovar "socio estratégico" och "medición real".
    - Åtgärd: lägg in en diskret remsa med kundlogotyper eller 2–3 korta resultat/citat direkt efter hero eller caset. Även 1–2 siffror i hero skulle styrka budskapet.
 
-4. **Delningsbild (OG) och favicon är inte anpassade** — ✅ **Åtgärdad: `og-image.png` (1200×630), `favicon-32x32.png`, `favicon-192x192.png`, `apple-touch-icon.png` (180×180), `summary_large_image` på båda sidorna**
+4. **Delningsbild (OG) och favicon är inte anpassade** — ✅ **Åtgärdad: `og-image.png` (1200×630), `favicon.ico` (16/32/48), `favicon-32x32.png`, `favicon-192x192.png`, `apple-touch-icon.png` (180×180), `site.webmanifest` + `summary_large_image` på båda sidorna**
    - `og:image` var `LK_Mono.png` (493×326 logotyp, rad 16), `twitter:card` var `summary` (rad 17), och favicon var samma liggande logotyp (rad 10).
    - Åtgärd: skapad 1200×630 OG-bild med rubrik + varumärke, `summary_large_image`, kvadratisk favicon/apple-touch-icon och uppdaterade meta-taggar i `index.html` och `karinita.html`.
 
