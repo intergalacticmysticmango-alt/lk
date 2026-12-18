@@ -94,6 +94,12 @@
       --accent: #1B3B32;
       --accent-hover: #122822;
       --accent-soft: #E6ECE8;
+      --coral: #D96F69;
+      --coral-deep: #B8442F;
+      --coral-light: #F08A72;
+      --coral-soft: #FBE7E1;
+      --coral-wash: rgba(217, 111, 105, 0.08);
+      --forest-wash: rgba(27, 59, 50, 0.05);
       --border-light: #DFDCD4;
       --border-dark: rgba(247, 246, 242, 0.14);
       --radius-md: 12px;
@@ -122,6 +128,11 @@
       overflow-x: hidden;
     }
 
+    ::selection {
+      background-color: var(--coral-soft);
+      color: var(--ink-light);
+    }
+
     .container {
       width: 100%;
       max-width: var(--container-max);
@@ -148,6 +159,7 @@
       height: 1em;
       flex-shrink: 0;
       stroke-width: 1.75;
+      color: var(--coral);
     }
 
     .cases-header .section-eyebrow,
@@ -164,7 +176,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: var(--bg-light);
+      background-color: rgba(247, 246, 242, 0.92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-light);
     }
 
@@ -188,6 +202,17 @@
       border: 1px solid var(--border-light);
       border-radius: 8px;
       cursor: pointer;
+    }
+
+    .nav-toggle:hover,
+    .nav-toggle:focus-visible {
+      border-color: var(--coral);
+      color: var(--coral);
+    }
+
+    .nav-toggle:focus-visible {
+      outline: 2px solid var(--coral);
+      outline-offset: 3px;
     }
 
     .nav-toggle-icon {
@@ -238,6 +263,7 @@
     .nav-links a:focus-visible {
       color: var(--accent);
       text-decoration: underline;
+      text-decoration-color: var(--coral);
     }
 
     .nav-links a:focus-visible {
@@ -249,6 +275,10 @@
     .hero {
       padding: clamp(4.25rem, 8.5vw, 7rem) 0 clamp(3.5rem, 6vw, 5rem);
       border-bottom: 1px solid var(--border-light);
+      background-color: var(--bg-light);
+      background-image:
+        radial-gradient(60% 85% at 88% 0%, var(--coral-wash), transparent 62%),
+        radial-gradient(55% 75% at 8% 100%, var(--forest-wash), transparent 65%);
     }
 
     .hero-top {
@@ -279,7 +309,7 @@
 
     .hero-tag {
       color: var(--ink-muted-light);
-      background: var(--bg-surface);
+      background: var(--accent-soft);
       border: 1px solid var(--border-light);
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
@@ -295,6 +325,7 @@
       flex-shrink: 0;
       stroke-width: 1.75;
       vertical-align: -0.125em;
+      color: var(--ink-muted-light);
     }
 
     .btn-primary .btn-icon,
@@ -330,7 +361,7 @@
 
     .hero-statement {
       font-size: clamp(1.08rem, 1.55vw, 1.25rem);
-      color: var(--ink-muted-light);
+      color: #4F4F48;
       line-height: 1.62;
       max-width: 54ch;
     }
@@ -370,6 +401,10 @@
       width: fit-content;
     }
 
+    .hero-explore-arrow {
+      color: var(--coral);
+    }
+
     .hero-explore-link:hover,
     .hero-explore-link:focus-visible,
     .cases-more-link:hover,
@@ -388,9 +423,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--accent);
+      background-color: var(--coral);
       color: var(--ink-dark);
-      border: 1px solid var(--accent);
+      border: 1px solid var(--coral);
       border-radius: 8px;
       padding: 0.95rem 1.65rem;
       width: var(--btn-width);
@@ -404,7 +439,7 @@
     }
 
     .btn-primary:hover {
-      background-color: var(--accent-hover);
+      background-color: var(--coral-deep);
       transform: translateY(-1px);
     }
 
@@ -490,6 +525,10 @@
       margin-bottom: 0.65rem;
     }
 
+    .case-overlay-content .mono .case-index {
+      color: var(--coral-light);
+    }
+
     .case-overlay-content h3 {
       font-family: 'Instrument Serif', Georgia, serif;
       font-weight: 400;
@@ -554,7 +593,7 @@
 
     .pov-title em {
       font-style: italic;
-      color: #9DC2B4;
+      color: inherit;
     }
 
     .pov-copy p {
@@ -566,8 +605,6 @@
 
     .pov-copy p:last-child {
       margin-bottom: 0;
-      color: var(--ink-dark);
-      font-weight: 500;
     }
 
     .pov-pillars {
@@ -583,6 +620,10 @@
       display: block;
       color: #9DC2B4;
       margin-bottom: 0.5rem;
+    }
+
+    .pillar-num .pillar-index {
+      color: var(--coral-light);
     }
 
     .pillar h3 {
@@ -647,7 +688,7 @@
     }
 
     .practice-card:hover {
-      border-color: var(--accent);
+      border-color: var(--coral);
       transform: translateY(-2px);
     }
 
@@ -676,11 +717,13 @@
       height: 1.15rem;
       flex-shrink: 0;
       stroke-width: 1.75;
+      color: var(--coral);
     }
 
     .practice-arrow {
       font-size: 1.1rem;
-      color: var(--ink-muted-light);
+      color: var(--coral);
+      transition: color 0.2s ease;
     }
 
     .practice-card h3 {
@@ -715,6 +758,11 @@
       border-radius: 999px;
     }
 
+    .practice-tags span.tag-highlight {
+      color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
     /* 5. Modelo de trabajo */
     .model-section {
       padding: clamp(4.25rem, 7.5vw, 6.25rem) 0;
@@ -739,8 +787,12 @@
     }
 
     .model-step .mono {
-      color: var(--accent);
+      color: var(--coral-deep);
       font-weight: 500;
+    }
+
+    .model-step .mono .step-light {
+      color: var(--accent);
     }
 
     .model-step h3 {
@@ -855,7 +907,7 @@
       flex-shrink: 0;
       font-size: 1.25rem;
       font-weight: 400;
-      color: var(--accent);
+      color: var(--coral);
       line-height: 1;
     }
 
@@ -987,6 +1039,7 @@
       height: 1em;
       flex-shrink: 0;
       stroke-width: 1.75;
+      color: var(--ink-dark);
     }
 
     .btn-email:focus-visible,
@@ -996,16 +1049,51 @@
     }
 
     .btn-email-hero {
-      --email-border: var(--border-light);
-      --email-color: var(--ink-light);
-      --email-border-hover: var(--accent);
-      --email-bg-hover: var(--bg-surface);
+      --email-border: var(--accent);
+      --email-color: var(--ink-dark);
+      --email-border-hover: var(--accent-hover);
+      --email-bg-hover: var(--accent-hover);
+      background-color: var(--accent);
       gap: 0.6rem;
       letter-spacing: 0;
     }
 
     .btn-email-hero:focus-visible {
       outline-color: var(--accent);
+    }
+
+    .btn-email-hero:hover,
+    .btn-email-hero:focus-visible {
+      color: var(--ink-dark);
+    }
+
+    .closing-actions .btn-light {
+      background-color: var(--coral);
+      border-color: var(--coral);
+      color: var(--ink-dark);
+    }
+
+    .closing-actions .btn-light:hover {
+      background-color: var(--coral-deep);
+      border-color: var(--coral-deep);
+    }
+
+    .closing-actions .btn-email {
+      background-color: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: var(--ink-light);
+    }
+
+    .closing-actions .btn-email:hover,
+    .closing-actions .btn-email:focus-visible {
+      background-color: #E7E5DE;
+      border-color: #E7E5DE;
+      color: var(--ink-light);
+    }
+
+    .closing-actions .btn-email .btn-icon,
+    .closing-actions .btn-email svg {
+      color: var(--ink-light);
     }
 
     .closing-note {
@@ -1042,7 +1130,7 @@
     }
 
     .footer-meta a:hover {
-      color: var(--accent);
+      color: var(--coral-deep);
       text-decoration: underline;
       text-underline-offset: 0.2em;
     }
@@ -1182,7 +1270,7 @@
               <span>Escribir por correo</span>
             </a>
             <a class="hero-explore-link" href="#casos">
-              Explorar caso y capacidades ↓
+              Explorar caso y capacidades <span class="hero-explore-arrow" aria-hidden="true">↓</span>
             </a>
           </div>
         </div>
@@ -1207,7 +1295,7 @@
             <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1600&q=80" alt="Helados Karinita — Caso destacado de marca y experiencia" width="1600" height="1067" decoding="async" />
             <div class="case-overlay">
               <div class="case-overlay-content">
-                <span class="mono">01 / Helados Karinita · Marca y experiencia</span>
+                <span class="mono"><span class="case-index">01</span> / Helados Karinita · Marca y experiencia</span>
                 <h3>Tradición que se disfruta sin fricción</h3>
                 <p>Reordenamos la experiencia de marca y el contacto directo para acercar sabores de siempre a las mesas de hoy.</p>
                 <a href="karinita.html" class="case-link-btn">Ver caso Karinita →</a>
@@ -1241,17 +1329,17 @@
 
         <div class="pov-pillars">
           <div class="pillar">
-            <span class="mono pillar-num">01 / Propósito</span>
+            <span class="mono pillar-num"><span class="pillar-index">01</span> / Propósito</span>
             <h3>Estrategia con sentido comercial</h3>
             <p>Definimos qué debe proyectar su marca y a quién hablarle antes de diseñar o pautar.</p>
           </div>
           <div class="pillar">
-            <span class="mono pillar-num">02 / Coherencia</span>
+            <span class="mono pillar-num"><span class="pillar-index">02</span> / Coherencia</span>
             <h3>De lo masivo a lo directo</h3>
             <p>Articulamos TV, radio, exterior, redes y WhatsApp para que todo sume al mismo recorrido.</p>
           </div>
           <div class="pillar">
-            <span class="mono pillar-num">03 / Cercanía</span>
+            <span class="mono pillar-num"><span class="pillar-index">03</span> / Cercanía</span>
             <h3>Criterio humano y medición</h3>
             <p>Trato directo de principio a fin, midiendo qué convierte y qué podemos optimizar juntos.</p>
           </div>
@@ -1282,7 +1370,7 @@
               <p>Definimos territorio de marca, propuesta de valor y arquitectura de mensajes para diferenciarse con nitidez antes de invertir en pauta.</p>
             </div>
             <div class="practice-tags">
-              <span>Posicionamiento</span>
+              <span class="tag-highlight">Posicionamiento</span>
               <span>Arquitectura de marca</span>
               <span>Mensaje clave</span>
             </div>
@@ -1299,7 +1387,7 @@
             </div>
             <div class="practice-tags">
               <span>Web y UX móvil</span>
-              <span>SEO / Visibilidad IA</span>
+              <span class="tag-highlight">SEO / Visibilidad IA</span>
               <span>Páginas de conversión</span>
             </div>
           </article>
@@ -1316,7 +1404,7 @@
             <div class="practice-tags">
               <span>TV, radio y exterior</span>
               <span>Campañas digitales</span>
-              <span>Creadores y contenido</span>
+              <span class="tag-highlight">Creadores y contenido</span>
             </div>
           </article>
 
@@ -1330,7 +1418,7 @@
               <p>Conectamos campañas y medios con WhatsApp, CRM y seguimiento comercial para medir prospectos, ventas y retorno real.</p>
             </div>
             <div class="practice-tags">
-              <span>WhatsApp y CRM</span>
+              <span class="tag-highlight">WhatsApp y CRM</span>
               <span>Automatización</span>
               <span>Medición de resultados</span>
             </div>
@@ -1353,22 +1441,22 @@
 
         <div class="model-grid">
           <div class="model-step">
-            <span class="mono">01 · Diagnóstico</span>
+            <span class="mono">01 <span class="step-light">· Diagnóstico</span></span>
             <h3>Escucha y contexto</h3>
             <p>Levantamos información del negocio, el mercado y los puntos de fricción actuales con las personas.</p>
           </div>
           <div class="model-step">
-            <span class="mono">02 · Dirección</span>
+            <span class="mono">02 <span class="step-light">· Dirección</span></span>
             <h3>Estrategia y ruta</h3>
             <p>Definimos prioridades, tono y estructura antes de pasar a la producción detallada.</p>
           </div>
           <div class="model-step">
-            <span class="mono">03 · Construcción</span>
+            <span class="mono">03 <span class="step-light">· Construcción</span></span>
             <h3>Diseño y desarrollo</h3>
             <p>Materializamos la experiencia con atención tipográfica, visual y funcional en cada pantalla.</p>
           </div>
           <div class="model-step">
-            <span class="mono">04 · Evolución</span>
+            <span class="mono">04 <span class="step-light">· Evolución</span></span>
             <h3>Medición y mejora continua</h3>
             <p>Medimos prospectos, conversiones y costo por contacto para optimizar el sistema mes a mes junto a su equipo.</p>
           </div>
@@ -1413,7 +1501,7 @@
     <section class="faq-section" id="faq" aria-label="Preguntas frecuentes">
       <div class="container faq-grid">
         <div class="faq-intro">
-          <span class="mono" style="color: var(--accent); display: block; margin-bottom: 0.65rem;">Preguntas frecuentes</span>
+          <span class="mono" style="color: var(--accent); display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.65rem;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 1em; height: 1em; flex-shrink: 0; color: var(--coral);"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Preguntas frecuentes</span>
           <h2>Respuestas claras antes de conversar</h2>
           <p>
             Dudas habituales de empresas que buscan ordenar su marca, pautar en medios o mejorar su conversión.
@@ -1456,7 +1544,7 @@
       <div class="container">
         <div class="closing-box">
           <div>
-            <span class="mono">Próximo paso</span>
+            <span class="mono" style="display: flex; align-items: center; gap: 0.45rem;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 1em; height: 1em; flex-shrink: 0; color: var(--coral);"><path d="M18 8L22 12L18 16"/><path d="M2 12H22"/></svg>Próximo paso</span>
             <h2>¿Conversamos sobre su próxima etapa?</h2>
             <p>Una llamada breve, un café o un mensaje directo por WhatsApp para revisar qué necesita ordenar o impulsar hoy.</p>
           </div>
