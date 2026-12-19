@@ -766,6 +766,35 @@
         text-align: center;
       }
     }
+
+    /* Imagen editorial y lectura adaptable */
+    .case-visual {
+      width: min(100% - 2.5rem, 1040px);
+      margin: 0 auto clamp(1.5rem, 4vw, 3rem);
+    }
+    .case-visual img {
+      display: block;
+      width: 100%;
+      height: clamp(220px, 39vw, 460px);
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+    }
+    .case-visual figcaption {
+      margin-top: .5rem;
+      color: var(--ink-secondary);
+      font-size: .875rem;
+    }
+    @media (max-width: 720px) {
+      body { font-weight: 500; }
+      .mono { font-size: .77rem; letter-spacing: .065em; }
+      .hero { padding-top: 2.5rem; padding-bottom: 1.75rem; }
+      .case-visual img { height: 240px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -800,6 +829,13 @@
     </section>
 
     <!-- 3. FICHA COMPACTA DE METADATOS (4 COLUMNAS) -->
+
+    <figure class="case-visual">
+      <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=1600&amp;q=80"
+           alt="Postre de helado con chocolate" width="1600" height="1067" decoding="async" />
+      <figcaption>Imagen ilustrativa</figcaption>
+    </figure>
+
     <section class="meta-section" aria-label="Metadatos del caso">
       <div class="container">
         <div class="meta-grid">
