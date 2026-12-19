@@ -48,9 +48,9 @@ Förslagen nedan är sorterade efter prioritet.
     - `filter: brightness(0.76)` (rad 502) plus mörk gradient (rad 508–513) gör att själva bilden knappt syns.
     - Åtgärd: lättare basfilter och en lokal scrim bakom texten (eller gradient som bara täcker vänster sida) så att bilden får visa arbetet.
 
-11. **Footern är för tunn för en regional byrå**
-    - Footern (rad 1524–1533) innehåller bara copyright, en slogan och e-post. Telefon, ort/område, sociala kanaler eller juridisk information saknas.
-    - Åtgärd: komplettera med telefonnummer (finns redan i JSON-LD), "Guatemala · Centroamérica · México", sociala länkar och gärna snabbnavigering.
+11. **Footern är för tunn för en regional byrå** — ✅ **Åtgärdad: footer utbyggd med varumärkesblock, snabbnavigering, WhatsApp-telefon, e-post och region**
+    - Footern (rad 1524–1533) innehöll bara copyright, en slogan och e-post. Telefon, ort/område, sociala kanaler eller juridisk information saknades.
+    - Åtgärd: kompletterad med telefon/WhatsApp (från befintlig kontaktinfo), "Guatemala · Centroamérica · México", snabbnavigering och en tydligare bottenrad. Inga påhittade sociala länkar lades till eftersom inga officiella URL:er finns i projektet.
 
 ## Låg prioritet
 
